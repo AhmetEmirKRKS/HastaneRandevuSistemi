@@ -5,7 +5,9 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+// Tüm POST isteklerinde CSRF (antiforgery) token kontrolü yapılır
+builder.Services.AddControllersWithViews(options =>
+    options.Filters.Add(new Microsoft.AspNetCore.Mvc.AutoValidateAntiforgeryTokenAttribute()));
 builder.Services.AddDbContext<HastaneContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Hastane")));
 
