@@ -17,6 +17,10 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     {
         options.LoginPath = "/Hesap/Giris";
         options.AccessDeniedPath = "/Hesap/YetkisizErisim";
+        options.Cookie.Name = "HastaneRandevu.Oturum";
+        options.Cookie.HttpOnly = true;
+        options.ExpireTimeSpan = TimeSpan.FromHours(8);   // oturum 8 saat sonra kapanır
+        options.SlidingExpiration = true;                  // kullanıcı aktifse süre uzar
     });
 
 var app = builder.Build();
