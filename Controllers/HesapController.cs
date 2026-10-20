@@ -18,14 +18,17 @@ namespace HastaneRandevuSistemi.Controllers
             _db = db;
         }
 
-        public IActionResult Giris()
+        public IActionResult Giris(string? returnUrl)
         {
+            ViewData["ReturnUrl"] = returnUrl;
             return View();
         }
 
         [HttpPost]
-        public async Task<IActionResult> Giris(GirisViewModel model)
+        public async Task<IActionResult> Giris(GirisViewModel model, string? returnUrl)
         {
+            ViewData["ReturnUrl"] = returnUrl;
+
             if (!ModelState.IsValid)
                 return View(model);
 
@@ -42,6 +45,11 @@ namespace HastaneRandevuSistemi.Controllers
             }
 
             await OturumAc(kullanici);
+
+            // Giriş sayfasına yönlendirilmeden önce açılmak istenen sayfaya geri dön
+            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return LocalRedirect(returnUrl);
+
             return RedirectToAction("Index", "Home");
         }
 
