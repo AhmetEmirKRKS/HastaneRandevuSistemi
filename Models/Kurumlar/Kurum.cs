@@ -1,7 +1,8 @@
+using HastaneRandevuSistemi.Interfaces;
 namespace HastaneRandevuSistemi.Models.Kurumlar
 {
     // Hastane/klinik. Tek şubeli bir klinik, tek Sube'si olan bir Kurum'dur.
-    public class Kurum
+    public class Kurum : IKimlikli
     {
         public int Id { get; set; }
         public string Ad { get; set; } = string.Empty;

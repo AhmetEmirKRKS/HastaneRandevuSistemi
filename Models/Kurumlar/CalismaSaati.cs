@@ -1,6 +1,7 @@
+using HastaneRandevuSistemi.Interfaces;
 namespace HastaneRandevuSistemi.Models.Kurumlar
 {
-    public class CalismaSaati
+    public class CalismaSaati : IKimlikli
     {
         public int Id { get; set; }
         public DayOfWeek Gun { get; set; }

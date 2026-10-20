@@ -1,6 +1,7 @@
+using HastaneRandevuSistemi.Interfaces;
 namespace HastaneRandevuSistemi.Models.Kurumlar
 {
-    public class Sube
+    public class Sube : IKimlikli
     {
         public int Id { get; set; }
         public string Ad { get; set; } = string.Empty;
