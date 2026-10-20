@@ -29,9 +29,11 @@ namespace HastaneRandevuSistemi.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
+            // E-posta büyük/küçük harf ve boşluklardan bağımsız karşılaştırılır
+            string email = model.Email.Trim().ToLowerInvariant();
             string sifreHash = Sifreleme.Hashle(model.Sifre);
             Kullanici? kullanici = _db.Kullanicilar
-                .FirstOrDefault(k => k.Email == model.Email && k.SifreHash == sifreHash);
+                .FirstOrDefault(k => k.Email.ToLower() == email && k.SifreHash == sifreHash);
 
             if (kullanici == null)
             {
@@ -52,7 +54,8 @@ namespace HastaneRandevuSistemi.Controllers
         [HttpPost]
         public async Task<IActionResult> Kayit(KayitViewModel model)
         {
-            if (_db.Kullanicilar.Any(k => k.Email == model.Email))
+            model.Email = model.Email.Trim().ToLowerInvariant();
+            if (_db.Kullanicilar.Any(k => k.Email.ToLower() == model.Email))
                 ModelState.AddModelError("Email", "Bu e-posta zaten kayıtlı.");
 
             if (!ModelState.IsValid)
@@ -60,8 +63,8 @@ namespace HastaneRandevuSistemi.Controllers
 
             var hasta = new Hasta
             {
-                Ad = model.Ad,
-                Soyad = model.Soyad,
+                Ad = model.Ad.Trim(),
+                Soyad = model.Soyad.Trim(),
                 Email = model.Email,
                 SifreHash = Sifreleme.Hashle(model.Sifre)
             };
