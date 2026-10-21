@@ -6,9 +6,11 @@ namespace HastaneRandevuSistemi.Models.ViewModels
     public class KayitViewModel
     {
         [Required(ErrorMessage = "Ad zorunludur.")]
+        [StringLength(50, ErrorMessage = "Ad en fazla 50 karakter olabilir.")]
         public string Ad { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Soyad zorunludur.")]
+        [StringLength(50, ErrorMessage = "Soyad en fazla 50 karakter olabilir.")]
         public string Soyad { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "E-posta zorunludur.")]
@@ -21,5 +23,11 @@ namespace HastaneRandevuSistemi.Models.ViewModels
         [DataType(DataType.Password)]
         [Display(Name = "Şifre")]
         public string Sifre { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Şifre tekrarı zorunludur.")]
+        [Compare(nameof(Sifre), ErrorMessage = "Şifreler eşleşmiyor.")]
+        [DataType(DataType.Password)]
+        [Display(Name = "Şifre (Tekrar)")]
+        public string SifreTekrar { get; set; } = string.Empty;
     }
 }
