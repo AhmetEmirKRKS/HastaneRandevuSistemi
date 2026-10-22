@@ -28,8 +28,7 @@ namespace HastaneRandevuSistemi.Controllers
         }
 
         [HttpPost]
-        public IActionResult Ekle(string tur, string ad, int sureDakika, decimal ucret, int bolumId,
-                                  bool kontrastliMi, decimal kontrastUcreti)
+        public IActionResult Ekle(string tur, string ad, int sureDakika, decimal ucret, int bolumId)
         {
             if (string.IsNullOrWhiteSpace(ad) || sureDakika <= 0 || ucret < 0)
             {
@@ -41,7 +40,7 @@ namespace HastaneRandevuSistemi.Controllers
             Hizmet hizmet = tur switch
             {
                 "Laboratuvar" => new LaboratuvarTesti(),
-                "Radyoloji" => new GoruntulemeHizmeti { KontrastliMi = kontrastliMi, KontrastUcreti = kontrastUcreti },
+                "Radyoloji" => new GoruntulemeHizmeti(),
                 _ => new Muayene()
             };
 
@@ -68,8 +67,7 @@ namespace HastaneRandevuSistemi.Controllers
         // Hizmetin türü değiştirilemez; ad, süre, ücret ve bölüm değiştirilebilir.
         // Ücret değişse bile eski randevuların ücreti değişmez (randevu kendi ücretini saklar).
         [HttpPost]
-        public IActionResult Duzenle(int id, string ad, int sureDakika, decimal ucret, int bolumId,
-                                     bool kontrastliMi, decimal kontrastUcreti)
+        public IActionResult Duzenle(int id, string ad, int sureDakika, decimal ucret, int bolumId)
         {
             var hizmet = _db.Hizmetler.Find(id);
             if (hizmet == null)
@@ -85,13 +83,6 @@ namespace HastaneRandevuSistemi.Controllers
             hizmet.SureDakika = sureDakika;
             hizmet.Ucret = ucret;
             hizmet.BolumId = bolumId;
-
-            if (hizmet is GoruntulemeHizmeti goruntuleme)
-            {
-                goruntuleme.KontrastliMi = kontrastliMi;
-                goruntuleme.KontrastUcreti = kontrastUcreti;
-            }
-
             _db.SaveChanges();
             return RedirectToAction("Index");
         }

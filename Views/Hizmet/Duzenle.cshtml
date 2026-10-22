@@ -38,19 +38,6 @@
                 <label class="form-label">Ücret (TL)</label>
                 <input type="number" name="ucret" value="@Model.Ucret.ToString("0")" class="form-control" min="0" step="1" required />
             </div>
-
-            @if (Model is GoruntulemeHizmeti goruntuleme)
-            {
-                <div class="mb-3">
-                    <label class="form-label">Kontrast Ücreti (TL)</label>
-                    <input type="number" name="kontrastUcreti" value="@goruntuleme.KontrastUcreti.ToString("0")" class="form-control" min="0" step="1" />
-                </div>
-                <div class="form-check mb-3">
-                    <input type="checkbox" name="kontrastliMi" value="true" class="form-check-input" id="kontrastliMi" checked="@goruntuleme.KontrastliMi" />
-                    <label class="form-check-label" for="kontrastliMi">Kontrastlı</label>
-                </div>
-            }
-
             <button type="submit" class="btn btn-primary">Kaydet</button>
             <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
         </form>

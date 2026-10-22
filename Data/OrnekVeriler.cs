@@ -42,7 +42,7 @@ namespace HastaneRandevuSistemi.Data
             var kardiyolojiMuayene = new Muayene { Ad = "Kardiyoloji Muayenesi", SureDakika = 20, Ucret = 700, Bolum = kardiyoloji };
             var kanTahlili = new LaboratuvarTesti { Ad = "Tam Kan Sayımı", SureDakika = 10, Ucret = 150, Bolum = laboratuvar };
             var rontgen = new GoruntulemeHizmeti { Ad = "Akciğer Röntgeni", SureDakika = 15, Ucret = 400, Bolum = radyoloji };
-            var mr = new GoruntulemeHizmeti { Ad = "Kontrastlı MR", SureDakika = 30, Ucret = 2000, KontrastliMi = true, KontrastUcreti = 500, Bolum = radyoloji };
+            var mr = new GoruntulemeHizmeti { Ad = "Kontrastlı MR", SureDakika = 30, Ucret = 2000, Bolum = radyoloji };
 
             // Çalışanlar ve verdikleri hizmetler
             var doktor1 = new Doktor { Ad = "Ayşe", Soyad = "Yılmaz", Email = "ayse@hastane.com", UzmanlikAlani = "İç Hastalıkları", Bolum = dahiliye };
