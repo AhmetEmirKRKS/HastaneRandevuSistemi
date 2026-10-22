@@ -54,12 +54,16 @@ namespace HastaneRandevuSistemi.Controllers
         public IActionResult Al(int hizmetId, int calisanId, DateOnly tarih, TimeOnly saat, string? hastaNotu)
         {
             int hastaId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-            var hasta = _db.Hastalar.Find(hastaId)!;
-            var hizmet = _db.Hizmetler.Find(hizmetId)!;
+            var hasta = _db.Hastalar.Find(hastaId);
+            var hizmet = _db.Hizmetler.Find(hizmetId);
             var calisan = _db.Calisanlar
                 .Include(c => c.Hizmetler)
                 .Include(c => c.UygunlukDilimleri)
-                .First(c => c.Id == calisanId);
+                .FirstOrDefault(c => c.Id == calisanId);
+
+            // Formdan geçersiz bir id gelirse uygulama hata vermek yerine 404 döner
+            if (hasta == null || hizmet == null || calisan == null)
+                return NotFound();
 
             try
             {
