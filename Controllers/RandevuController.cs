@@ -65,6 +65,11 @@ namespace HastaneRandevuSistemi.Controllers
             if (hasta == null || hizmet == null || calisan == null)
                 return NotFound();
 
+            // Hasta notu boşluklardan temizlenir ve 500 karakterle sınırlanır
+            hastaNotu = string.IsNullOrWhiteSpace(hastaNotu) ? null : hastaNotu.Trim();
+            if (hastaNotu?.Length > 500)
+                hastaNotu = hastaNotu[..500];
+
             try
             {
                 // Kurallar (çalışan bu hizmeti veriyor mu, geçmiş tarih mi) Randevu sınıfının içinde kontrol edilir
