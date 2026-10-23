@@ -105,7 +105,11 @@ namespace HastaneRandevuSistemi.Controllers
             }
             else
             {
-                _db.Hizmetler.Remove(_db.Hizmetler.Find(id)!);
+                var hizmet = _db.Hizmetler.Find(id);
+                if (hizmet == null)
+                    return NotFound();
+
+                _db.Hizmetler.Remove(hizmet);
                 _db.SaveChanges();
             }
             return RedirectToAction("Index");
