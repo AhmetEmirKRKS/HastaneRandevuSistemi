@@ -1,3 +1,4 @@
+using HastaneRandevuSistemi.Abstracts;
 using HastaneRandevuSistemi.Models.Enums;
 using HastaneRandevuSistemi.Models.Hizmetler;
 using HastaneRandevuSistemi.Models.Kullanicilar;

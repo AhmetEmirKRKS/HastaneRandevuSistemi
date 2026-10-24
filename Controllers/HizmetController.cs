@@ -1,3 +1,4 @@
+using HastaneRandevuSistemi.Abstracts;
 using HastaneRandevuSistemi.Data;
 using HastaneRandevuSistemi.Models.Hizmetler;
 using Microsoft.AspNetCore.Authorization;

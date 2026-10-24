@@ -1,3 +1,4 @@
+using HastaneRandevuSistemi.Abstracts;
 using HastaneRandevuSistemi.Models.Kullanicilar;
 
 namespace HastaneRandevuSistemi.Models.Kurumlar

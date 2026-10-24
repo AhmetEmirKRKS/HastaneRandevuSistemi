@@ -1,8 +1,7 @@
-using HastaneRandevuSistemi.Models.Hizmetler;
 using HastaneRandevuSistemi.Models.Kurumlar;
 using HastaneRandevuSistemi.Models.Randevular;
 
-namespace HastaneRandevuSistemi.Models.Kullanicilar
+namespace HastaneRandevuSistemi.Abstracts
 {
     // Randevu verebilen çalışanların (Doktor, SaglikPersoneli) ortak atası
     public abstract class Calisan : Kullanici

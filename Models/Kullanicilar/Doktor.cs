@@ -1,3 +1,4 @@
+using HastaneRandevuSistemi.Abstracts;
 using HastaneRandevuSistemi.Models.Enums;
 
 namespace HastaneRandevuSistemi.Models.Kullanicilar
