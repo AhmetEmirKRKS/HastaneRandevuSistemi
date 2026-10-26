@@ -1,9 +1,10 @@
+using HastaneRandevuSistemi.Interfaces;
 using HastaneRandevuSistemi.Models.Enums;
 
 namespace HastaneRandevuSistemi.Abstracts
 {
     // abstract: doğrudan "Kullanici" oluşturulamaz, her kullanıcı bir alt sınıf olmak zorunda
-    public abstract class Kullanici
+    public abstract class Kullanici : IKullanici
     {
         public int Id { get; set; }
         public string Ad { get; set; } = string.Empty;

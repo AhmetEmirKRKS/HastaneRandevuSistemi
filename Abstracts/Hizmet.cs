@@ -1,9 +1,10 @@
+using HastaneRandevuSistemi.Interfaces;
 using HastaneRandevuSistemi.Models.Kurumlar;
 
 namespace HastaneRandevuSistemi.Abstracts
 {
     // Sağlık hizmetlerinin ortak atası (genel muayene, laboratuvar, radyoloji)
-    public abstract class Hizmet
+    public abstract class Hizmet : IHizmet
     {
         public int Id { get; set; }
         public string Ad { get; set; } = string.Empty;
