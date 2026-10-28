@@ -1,10 +1,11 @@
+using HastaneRandevuSistemi.Interfaces;
 using HastaneRandevuSistemi.Models.Kurumlar;
 using HastaneRandevuSistemi.Models.Randevular;
 
 namespace HastaneRandevuSistemi.Abstracts
 {
     // Randevu verebilen çalışanların (Doktor, SaglikPersoneli) ortak atası
-    public abstract class Calisan : Kullanici
+    public abstract class Calisan : Kullanici, IRandevuVerebilir
     {
         public int BolumId { get; set; }
         public Bolum Bolum { get; set; } = null!;
