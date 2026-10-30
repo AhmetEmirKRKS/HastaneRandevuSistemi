@@ -1,10 +1,11 @@
 using HastaneRandevuSistemi.Abstracts;
+using HastaneRandevuSistemi.Interfaces;
 using HastaneRandevuSistemi.Models.Kullanicilar;
 
 namespace HastaneRandevuSistemi.Models.Kurumlar
 {
     // Çalışanın randevu kabul ettiği gün ve saat aralığı
-    public class UygunlukDilimi
+    public class UygunlukDilimi : IKimlikli
     {
         public int Id { get; set; }
         public DayOfWeek Gun { get; set; }

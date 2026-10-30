@@ -1,10 +1,11 @@
 using HastaneRandevuSistemi.Abstracts;
+using HastaneRandevuSistemi.Interfaces;
 using HastaneRandevuSistemi.Models.Hizmetler;
 using HastaneRandevuSistemi.Models.Kullanicilar;
 
 namespace HastaneRandevuSistemi.Models.Kurumlar
 {
-    public class Bolum
+    public class Bolum : IKimlikli
     {
         public int Id { get; set; }
         public string Ad { get; set; } = string.Empty;   // ör. "Kardiyoloji", "Radyoloji"
