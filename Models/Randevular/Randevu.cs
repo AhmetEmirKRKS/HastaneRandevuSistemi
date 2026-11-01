@@ -1,4 +1,5 @@
 using HastaneRandevuSistemi.Abstracts;
+using HastaneRandevuSistemi.Interfaces;
 using HastaneRandevuSistemi.Models.Enums;
 using HastaneRandevuSistemi.Models.Hizmetler;
 using HastaneRandevuSistemi.Models.Kullanicilar;
@@ -7,7 +8,7 @@ namespace HastaneRandevuSistemi.Models.Randevular
 {
     // Alanlar "private set": randevu dışarıdan doğrudan değiştirilemez,
     // durum sadece Onayla(), Reddet(), IptalEt() ve Tamamla() metodlarıyla değişir (kapsülleme).
-    public class Randevu
+    public class Randevu : IKimlikli, IOnaylanabilir, ICakismaKontrolu, IUcretHesaplanabilir
     {
         public int Id { get; private set; }
 
@@ -67,6 +68,9 @@ namespace HastaneRandevuSistemi.Models.Randevular
             Durum = RandevuDurumu.Beklemede;
             HastaNotu = hastaNotu;
         }
+
+        // Randevu ücreti, alındığı anda hizmetten hesaplanıp saklanan ücrettir
+        public decimal UcretHesapla() => Ucret;
 
         public bool CakisiyorMu(DateTime baslangic, DateTime bitis) =>
             AktifMi && Baslangic < bitis && baslangic < Bitis;
