@@ -24,6 +24,7 @@ namespace HastaneRandevuSistemi.Controllers
         {
             int calisanId = GirisYapanId;
             var randevular = _db.Randevular
+                .AsNoTracking()   // sadece listeleme yapıldığı için takip gerekmez
                 .Include(r => r.Hasta)
                 .Include(r => r.Hizmet)
                 .Where(r => r.CalisanId == calisanId)

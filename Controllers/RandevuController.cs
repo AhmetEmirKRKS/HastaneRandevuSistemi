@@ -23,6 +23,7 @@ namespace HastaneRandevuSistemi.Controllers
         {
             int hastaId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
             var randevular = _db.Randevular
+                .AsNoTracking()   // sadece listeleme yapıldığı için takip gerekmez
                 .Include(r => r.Calisan)
                 .Include(r => r.Hizmet).ThenInclude(h => h.Bolum).ThenInclude(b => b.Sube)
                 .Where(r => r.HastaId == hastaId)
