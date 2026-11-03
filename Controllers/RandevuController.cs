@@ -52,6 +52,51 @@ namespace HastaneRandevuSistemi.Controllers
             return View();
         }
 
+        // Seçilen çalışan ve gün için 09:00-17:00 arasındaki 15 dakikalık boş saatleri döndürür.
+        // Geçmiş saatler, çalışanın uygunluk dilimi dışındaki saatler ve çalışanın ya da hastanın
+        // başka bir aktif randevusuyla çakışan saatler listeden çıkarılır.
+        public IActionResult BosSaatler(int hizmetId, int calisanId, DateOnly tarih)
+        {
+            const int GunBaslangicDk = 9 * 60;
+            const int GunBitisDk = 17 * 60;
+            const int AralikDk = 15;
+
+            int hastaId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            var hizmet = _db.Hizmetler.Find(hizmetId);
+            var calisan = _db.Calisanlar
+                .Include(c => c.UygunlukDilimleri)
+                .FirstOrDefault(c => c.Id == calisanId);
+
+            var bosSaatler = new List<string>();
+            if (hizmet == null || calisan == null)
+                return Json(bosSaatler);
+
+            var gun = tarih.ToDateTime(TimeOnly.MinValue);
+            var oGunkuRandevular = _db.Randevular
+                .Where(r => (r.CalisanId == calisanId || r.HastaId == hastaId)
+                         && r.Baslangic >= gun && r.Baslangic < gun.AddDays(1))
+                .ToList();
+
+            for (int dakika = GunBaslangicDk; dakika + hizmet.SureDakika <= GunBitisDk; dakika += AralikDk)
+            {
+                var baslangic = gun.AddMinutes(dakika);
+                var bitis = baslangic.AddMinutes(hizmet.SureDakika);
+
+                if (baslangic <= DateTime.Now)
+                    continue;
+
+                if (!calisan.UygunMu(baslangic, bitis))
+                    continue;
+
+                if (oGunkuRandevular.Any(r => r.CakisiyorMu(baslangic, bitis)))
+                    continue;
+
+                bosSaatler.Add(baslangic.ToString("HH:mm"));
+            }
+
+            return Json(bosSaatler);
+        }
+
         [HttpPost]
         public IActionResult Al(int hizmetId, int calisanId, DateOnly tarih, TimeOnly saat, string? hastaNotu)
         {

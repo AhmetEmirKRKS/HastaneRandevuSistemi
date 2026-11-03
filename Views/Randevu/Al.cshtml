@@ -22,7 +22,7 @@
 <h5>1. Hizmet Seçin</h5>
 <table class="table">
     <thead>
-        <tr><th>Hizmet</th><th>Tür</th><th>Şube / Bölüm</th><th>Süre</th><th>Ücret</th><th></th></tr>
+        <tr><th>Hizmet</th><th>Tür</th><th>Şube / Bölüm</th><th>Ücret</th><th></th></tr>
     </thead>
     <tbody>
         @foreach (var hizmet in hizmetler)
@@ -31,7 +31,6 @@
                 <td>@hizmet.Ad</td>
                 <td>@hizmet.HizmetTuru</td>
                 <td>@hizmet.Bolum.Sube.Ad / @hizmet.Bolum.Ad</td>
-                <td>@hizmet.SureDakika dk</td>
                 <td>@hizmet.UcretHesapla().ToString("N2") TL</td>
                 <td><a asp-action="Al" asp-route-hizmetId="@hizmet.Id" class="btn btn-sm btn-outline-primary">Seç</a></td>
             </tr>
@@ -72,10 +71,61 @@
             <textarea name="hastaNotu" class="form-control mt-3" rows="2" maxlength="500" placeholder="Doktora iletmek istediğiniz not (isteğe bağlı)"></textarea>
 
             <div class="d-flex gap-2 mt-3">
-                <input type="date" name="tarih" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" required />
-                <input type="time" name="saat" class="form-control" required />
+                <input type="date" name="tarih" id="tarihSecimi" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+                <select name="saat" id="saatSecimi" class="form-select" required disabled>
+                    <option value="">Önce çalışan ve tarih seçin</option>
+                </select>
                 <button type="submit" class="btn btn-primary text-nowrap">Randevu Al</button>
             </div>
         </form>
+    }
+}
+
+@section Scripts {
+    @if (seciliHizmet != null && calisanlar!.Count > 0)
+    {
+        <script>
+            // Çalışan veya tarih değişince o güne ait boş saatleri (09:00-17:00, 15 dk aralıklı) sunucudan alır
+            (function () {
+                const saatSecimi = document.getElementById("saatSecimi");
+                const tarihSecimi = document.getElementById("tarihSecimi");
+                const adres = "@Url.Action("BosSaatler", "Randevu")";
+                const hizmetId = @seciliHizmet.Id;
+
+                function secenekYaz(metin) {
+                    saatSecimi.innerHTML = "";
+                    saatSecimi.add(new Option(metin, ""));
+                }
+
+                async function saatleriYukle() {
+                    const calisan = document.querySelector("input[name='calisanId']:checked");
+                    if (!calisan || !tarihSecimi.value) {
+                        saatSecimi.disabled = true;
+                        secenekYaz("Önce çalışan ve tarih seçin");
+                        return;
+                    }
+
+                    saatSecimi.disabled = true;
+                    secenekYaz("Saatler yükleniyor...");
+
+                    const parametreler = new URLSearchParams({ hizmetId, calisanId: calisan.value, tarih: tarihSecimi.value });
+                    const yanit = await fetch(adres + "?" + parametreler);
+                    const saatler = yanit.ok ? await yanit.json() : [];
+
+                    if (saatler.length === 0) {
+                        secenekYaz("Bu gün için boş saat yok");
+                        return;
+                    }
+
+                    secenekYaz("Saat seçin");
+                    saatler.forEach(s => saatSecimi.add(new Option(s, s)));
+                    saatSecimi.disabled = false;
+                }
+
+                tarihSecimi.addEventListener("change", saatleriYukle);
+                document.querySelectorAll("input[name='calisanId']")
+                    .forEach(r => r.addEventListener("change", saatleriYukle));
+            })();
+        </script>
     }
 }
