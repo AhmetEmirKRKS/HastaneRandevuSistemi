@@ -1,4 +1,4 @@
-using HastaneRandevuSistemi.Abstracts;
+using HastaneRandevuSistemi.Models.Base;
 namespace HastaneRandevuSistemi.Models.Hizmetler
 {
     public class Muayene : Hizmet

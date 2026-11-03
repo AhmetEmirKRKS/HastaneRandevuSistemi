@@ -1,4 +1,4 @@
-namespace HastaneRandevuSistemi.Interfaces
+namespace HastaneRandevuSistemi.Models.Contracts
 {
     // Takvimde yer kaplayan ve başka bir zaman aralığıyla çakışıp çakışmadığı sorulabilen nesneler
     public interface ICakismaKontrolu

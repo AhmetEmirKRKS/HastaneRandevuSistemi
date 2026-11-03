@@ -1,4 +1,4 @@
-using HastaneRandevuSistemi.Abstracts;
+using HastaneRandevuSistemi.Models.Base;
 using System.Security.Claims;
 using HastaneRandevuSistemi.Data;
 using HastaneRandevuSistemi.Models.Randevular;

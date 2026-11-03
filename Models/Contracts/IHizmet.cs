@@ -1,4 +1,4 @@
-namespace HastaneRandevuSistemi.Interfaces
+namespace HastaneRandevuSistemi.Models.Contracts
 {
     // Randevu alınabilen sağlık hizmetlerinin (muayene, laboratuvar, radyoloji) sözleşmesi
     public interface IHizmet : IKimlikli, IUcretHesaplanabilir

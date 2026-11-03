@@ -1,7 +1,7 @@
-using HastaneRandevuSistemi.Interfaces;
+using HastaneRandevuSistemi.Models.Contracts;
 using HastaneRandevuSistemi.Models.Enums;
 
-namespace HastaneRandevuSistemi.Abstracts
+namespace HastaneRandevuSistemi.Models.Base
 {
     // abstract: doğrudan "Kullanici" oluşturulamaz, her kullanıcı bir alt sınıf olmak zorunda
     public abstract class Kullanici : IKullanici

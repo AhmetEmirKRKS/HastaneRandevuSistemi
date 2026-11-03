@@ -1,6 +1,6 @@
-using HastaneRandevuSistemi.Abstracts;
+using HastaneRandevuSistemi.Models.Base;
 
-namespace HastaneRandevuSistemi.Interfaces
+namespace HastaneRandevuSistemi.Models.Contracts
 {
     // Hastalara randevu verebilen çalışanların (Doktor, SaglikPersoneli) sözleşmesi
     public interface IRandevuVerebilir

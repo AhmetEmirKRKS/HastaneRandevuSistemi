@@ -1,5 +1,5 @@
-using HastaneRandevuSistemi.Abstracts;
-using HastaneRandevuSistemi.Interfaces;
+using HastaneRandevuSistemi.Models.Base;
+using HastaneRandevuSistemi.Models.Contracts;
 using HastaneRandevuSistemi.Models.Kullanicilar;
 
 namespace HastaneRandevuSistemi.Models.Kurumlar

@@ -83,7 +83,7 @@ Hizmet (abstract)
 ```
 - `Kullanici`, `Calisan` ve `Hizmet` soyut (abstract) sınıflardır; doğrudan nesneleri oluşturulamaz.
 - Ad, soyad, e-posta gibi ortak alanlar `Kullanici` sınıfında bir kez tanımlanır.
-- Soyut sınıflar `Abstracts/` klasöründe, alt sınıflar `Models/Kullanicilar/` ve `Models/Hizmetler/` klasörlerindedir.
+- Soyut sınıflar `Models/Base/` klasöründe, alt sınıflar `Models/Kullanicilar/` ve `Models/Hizmetler/` klasörlerindedir.
 
 ### Çok Biçimlilik (Polymorphism)
 - `Kullanici.Rol` (abstract) ve `Kullanici.GorunenAd` (virtual): her alt sınıf kendi rolünü bildirir ve ekranda farklı görünür (ör. Doktor → "Dr. Ayşe Yılmaz", Sağlık Personeli → "Ali Kaya (Laborant)").
@@ -97,7 +97,7 @@ Hizmet (abstract)
 - Dosya: `Models/Randevular/Randevu.cs`
 
 ### Arayüzler (Interface)
-Tüm arayüzler `Interfaces/` klasöründe toplanmıştır.
+Tüm arayüzler `Models/Contracts/` klasöründe toplanmıştır.
 
 | Arayüz | Uygulayan sınıflar | Görevi |
 |---|---|---|
@@ -117,8 +117,8 @@ Tüm arayüzler `Interfaces/` klasöründe toplanmıştır.
 ```
 Controllers/   Sayfaların iş akışı (Hesap, Kurum, Hizmet, Calisan, Randevu, Panel)
 Models/        Sınıflar (Kullanicilar, Kurumlar, Hizmetler, Randevular, Enums)
-Interfaces/    Arayüzler (IKullanici, IHizmet, IRandevuVerebilir, IOnaylanabilir...)
-Abstracts/     Soyut (abstract) sınıflar (Kullanici, Calisan, Hizmet)
+  Contracts/   Arayüzler (IKullanici, IHizmet, IRandevuVerebilir, IOnaylanabilir...)
+  Base/        Soyut (abstract) sınıflar (Kullanici, Calisan, Hizmet)
 Views/         Sayfalar (Razor)
 Data/          Veritabanı bağlantısı, örnek veriler, şifreleme
 ```

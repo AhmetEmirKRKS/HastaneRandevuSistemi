@@ -1,4 +1,4 @@
-namespace HastaneRandevuSistemi.Interfaces
+namespace HastaneRandevuSistemi.Models.Contracts
 {
     // Veritabanında kimlik numarası (Id) ile tanınan her nesnenin ortak sözleşmesi
     public interface IKimlikli

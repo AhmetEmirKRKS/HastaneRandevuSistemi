@@ -1,4 +1,4 @@
-using HastaneRandevuSistemi.Abstracts;
+using HastaneRandevuSistemi.Models.Base;
 using HastaneRandevuSistemi.Data;
 using HastaneRandevuSistemi.Models.Kullanicilar;
 using HastaneRandevuSistemi.Models.Kurumlar;

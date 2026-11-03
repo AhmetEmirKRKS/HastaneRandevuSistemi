@@ -1,7 +1,7 @@
-using HastaneRandevuSistemi.Interfaces;
+using HastaneRandevuSistemi.Models.Contracts;
 using HastaneRandevuSistemi.Models.Kurumlar;
 
-namespace HastaneRandevuSistemi.Abstracts
+namespace HastaneRandevuSistemi.Models.Base
 {
     // Sağlık hizmetlerinin ortak atası (genel muayene, laboratuvar, radyoloji)
     public abstract class Hizmet : IHizmet

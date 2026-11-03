@@ -1,4 +1,4 @@
-using HastaneRandevuSistemi.Interfaces;
+using HastaneRandevuSistemi.Models.Contracts;
 namespace HastaneRandevuSistemi.Models.Kurumlar
 {
     public class Sube : IKimlikli
