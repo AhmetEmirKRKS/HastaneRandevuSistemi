@@ -83,11 +83,11 @@ Hizmet (abstract)
 ```
 - `Kullanici`, `Calisan` ve `Hizmet` soyut (abstract) sınıflardır; doğrudan nesneleri oluşturulamaz.
 - Ad, soyad, e-posta gibi ortak alanlar `Kullanici` sınıfında bir kez tanımlanır.
-- Dosyalar: `Models/Kullanicilar/`, `Models/Hizmetler/`
+- Soyut sınıflar `Abstracts/` klasöründe, alt sınıflar `Models/Kullanicilar/` ve `Models/Hizmetler/` klasörlerindedir.
 
 ### Çok Biçimlilik (Polymorphism)
 - `Kullanici.Rol` (abstract) ve `Kullanici.GorunenAd` (virtual): her alt sınıf kendi rolünü bildirir ve ekranda farklı görünür (ör. Doktor → "Dr. Ayşe Yılmaz", Sağlık Personeli → "Ali Kaya (Laborant)").
-- `Hizmet.UcretHesapla()` (virtual): `GoruntulemeHizmeti` bu metodu ezerek (override) kontrastlı çekimlerde ek ücret ekler. Randevu oluşturulurken hangi hizmet türü olursa olsun aynı metod çağrılır, doğru hesaplama otomatik çalışır.
+- `Hizmet.HizmetTuru` (abstract): her hizmet alt sınıfı kendi türünü döndürür (Muayene, Laboratuvar, Radyoloji). Hizmet listesinde hangi türden nesne olursa olsun aynı özellik çağrılır, doğru tür adı otomatik gelir.
 
 ### Kapsülleme (Encapsulation)
 - `Randevu` sınıfının tüm alanları `private set`'tir; randevu dışarıdan doğrudan değiştirilemez.
@@ -96,11 +96,29 @@ Hizmet (abstract)
 - Çakışma kuralı `CakisiyorMu()`, uygunluk kuralı `Calisan.UygunMu()` metodlarındadır.
 - Dosya: `Models/Randevular/Randevu.cs`
 
+### Arayüzler (Interface)
+Tüm arayüzler `Interfaces/` klasöründe toplanmıştır.
+
+| Arayüz | Uygulayan sınıflar | Görevi |
+|---|---|---|
+| `IKimlikli` | Tüm varlıklar (`Kullanici`, `Hizmet`, `Randevu`, `Kurum`, `Sube`, `Bolum`...) | `Id` ile tanınma |
+| `IKullanici` | `Kullanici` → `Hasta`, `Yonetici`, `Doktor`, `SaglikPersoneli` | Ad, e-posta, rol ve görünen ad |
+| `IUcretHesaplanabilir` | `Hizmet`, `Randevu` | `UcretHesapla()` |
+| `IHizmet` | `Hizmet` → `Muayene`, `LaboratuvarTesti`, `GoruntulemeHizmeti` | Hizmet adı, süresi, ücreti ve türü |
+| `IRandevuVerebilir` | `Calisan` → `Doktor`, `SaglikPersoneli` | `HizmetVerebilirMi()`, `UygunMu()` |
+| `IOnaylanabilir` | `Randevu` | `Onayla()`, `Reddet()`, `IptalEt()`, `Tamamla()` |
+| `ICakismaKontrolu` | `Randevu` | `CakisiyorMu()` |
+
+- Bir sınıf birden fazla arayüzü uygulayabilir (ör. `Randevu`); arayüzler de birbirini genişletebilir (ör. `IHizmet : IKimlikli, IUcretHesaplanabilir`).
+- Soyut sınıfın uyguladığı arayüz, alt sınıflara kalıtımla geçer (ör. `Doktor` hem `IKullanici` hem `IRandevuVerebilir`'dir).
+
 ## Proje Yapısı
 
 ```
 Controllers/   Sayfaların iş akışı (Hesap, Kurum, Hizmet, Calisan, Randevu, Panel)
 Models/        Sınıflar (Kullanicilar, Kurumlar, Hizmetler, Randevular, Enums)
+Interfaces/    Arayüzler (IKullanici, IHizmet, IRandevuVerebilir, IOnaylanabilir...)
+Abstracts/     Soyut (abstract) sınıflar (Kullanici, Calisan, Hizmet)
 Views/         Sayfalar (Razor)
 Data/          Veritabanı bağlantısı, örnek veriler, şifreleme
 ```
